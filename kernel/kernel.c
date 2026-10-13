@@ -5,18 +5,15 @@
 #include "string.h"
 #include "memory/malloc.h"
 #include "std.h"
+#include "drivers/io.h"
 
 cursor_t cursor;
 heapmap_t heapmap;
 ringbuffer_t ringbuffer;
 
+static u32 last_key;
 
 void kernel(void) {
-    u32 last_key = ringbuffer.end;
-    cursor.x_position = 0;
-    cursor.y_position = 3;
-    cursor_set_position(cursor.x_position, cursor.y_position);
-    
     idt_init();
     pic_remap(PIC_MASTER_OFFSET, PIC_SLAVE_OFFSET);
     pit_init(100);
@@ -24,13 +21,17 @@ void kernel(void) {
     ringbuffer_init(&ringbuffer);
     start_interrupts();
 
+    last_key = ringbuffer.end;
+    cursor.x_position = 0;
+    cursor.y_position = 3;
+    cursor_set_position(cursor.x_position, cursor.y_position);
+
     print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
-    
+    sleep(2001);
+    print_centered(rand(100896), 4);
     while (1) {
         halt();
-        stop_interrupts();
         u8 key = read_ringbuffer_end(&ringbuffer);
-        start_interrupts();
         if (last_key != ringbuffer.end) {
             handle_character(key);
             last_key = ringbuffer.end;

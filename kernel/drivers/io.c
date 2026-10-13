@@ -2,6 +2,9 @@
 #include "io.h"
 #include "memory/malloc.h"
 
+volatile u32 ticks = 0;
+extern u32 scancode_to_ascii[];
+
 void outb(u16 port, u8 value) {
     __asm__ volatile (
         "outb %0, %1"
@@ -30,8 +33,6 @@ void pit_init(u32 frequency) {
     outb(PIT_CHANNEL0, (value >> 8) && 0xff);
 }
 
-volatile u32 ticks = 0;
-
 void sleep(u32 count) {
     u32 time = ticks + count;
     while (ticks < time) {
@@ -56,5 +57,17 @@ u32 *get_cpu_id(void) {
         : "=b"(ptr[0]), "=d"(ptr[1]), "=c"(ptr[2]), "=a"(maxnum)
         : "a"(0)
     );
+    return ptr;
+}
+
+u8 *rand(u32 seed) {
+    u8 *ptr = allocate_pages(1);
+    u8 *tail = ptr;
+    u32 result = ticks*seed;
+    memcpy((u8*)&result, tail, sizeof(u32));
+    for (u8 i = 0; i < sizeof(u32); i++) {
+        tail[i] += '0';
+    }
+    memset(&ptr[sizeof(u32)], '\0', 1);
     return ptr;
 }

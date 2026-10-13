@@ -53,6 +53,11 @@ void interrupt_handler(interrupt_t interrupt_vector, u32 error_code) {
             break;
         }
         default:
+            if (!(ticks % 2)) {
+                ticks += 2;
+            } else {
+                ticks++;
+            }
             break;
     }
     pic_EOI(interrupt_vector);

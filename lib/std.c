@@ -33,7 +33,9 @@ void ringbuffer_push(ringbuffer_t *ringbuffer, u8 character) {
 }
 
 u8 read_ringbuffer_end(ringbuffer_t *ringbuffer) {
+    stop_interrupts();
     u8 character = ringbuffer->buffer[ringbuffer->end - 1];
+    start_interrupts();
     return character;
 }
 

@@ -21,16 +21,16 @@ void print_centered(const u8 *text, u8 height) {
     while (*(ptr++) != '\0' && length <= VGA_WIDTH*VGA_HEIGHT) {
         length++;
     }
-    u8 x_offset;
+
+    u8 x_offset = (VGA_WIDTH - length) / 2;
     if (length >= VGA_WIDTH) {
         length = 0;
-        height = (height + 1) % VGA_HEIGHT;
-        x_offset = (VGA_WIDTH - length) / 2;
-        print(text, x_offset, height);
-    } else {
-        x_offset = (VGA_WIDTH - length) / 2;
-        print(text, x_offset, height);
+        x_offset += 80;
+        print(text, x_offset, height++);
+        return;
     }
+    print(text, x_offset, height);
+
     return;
 }
 

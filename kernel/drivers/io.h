@@ -15,5 +15,6 @@ void sleep(u32 count);
 void reboot(void);
 void halt(void);
 u32 *get_cpu_id(void);
+u8 *rand(u32 seed);
 
 #endif
