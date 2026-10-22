@@ -27,8 +27,9 @@ void kernel(void) {
     cursor_set_position(cursor.x_position, cursor.y_position);
 
     print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
-    sleep(2001);
-    print_centered(rand(100896), 4);
+    
+    memtest();
+        
     while (1) {
         halt();
         u8 key = read_ringbuffer_end(&ringbuffer);
