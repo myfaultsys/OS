@@ -3,14 +3,13 @@
 #include "drivers/io.h"
 #include "cpu/idt.h"
 #include "string.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 #include "std.h"
 #include "drivers/io.h"
 
 cursor_t cursor;
 heapmap_t heapmap;
 ringbuffer_t ringbuffer;
-
 static u32 last_key;
 
 void kernel(void) {
@@ -25,11 +24,14 @@ void kernel(void) {
     cursor.x_position = 0;
     cursor.y_position = 3;
     cursor_set_position(cursor.x_position, cursor.y_position);
+                              
 
     print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
-    
+    sleep(2001);
+    print_centered(rand(100896), 4);
+
     memtest();
-        
+
     while (1) {
         halt();
         u8 key = read_ringbuffer_end(&ringbuffer);

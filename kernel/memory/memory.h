@@ -1,12 +1,12 @@
-#ifndef H_MALLOC
-#define H_MALLOC
+#ifndef H_MEMORY
+#define H_MEMORY
 
 #include "types.h"
 #include "std.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 
 #define PAGEBUFFERSIZE    (u32)4096
-#define ALIGN(n) ((n + PAGEBUFFERSIZE - 1) & ~(PAGEBUFFERSIZE - 1))
+#define ALIGNTOPAGE(n) ((n + PAGEBUFFERSIZE - 1) & ~(PAGEBUFFERSIZE - 1))
 
 typedef struct page {
     i32 used;

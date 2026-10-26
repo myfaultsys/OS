@@ -2,7 +2,7 @@
 #include "idt.h"
 #include "drivers/io.h"
 #include "drivers/vga.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 #include "string.h"
 #include "std.h"
 
@@ -53,11 +53,6 @@ void interrupt_handler(interrupt_t interrupt_vector, u32 error_code) {
             break;
         }
         default:
-            if (!(ticks % 2)) {
-                ticks += 2;
-            } else {
-                ticks++;
-            }
             break;
     }
     pic_EOI(interrupt_vector);

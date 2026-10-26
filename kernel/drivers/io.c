@@ -1,6 +1,6 @@
 #include "types.h"
 #include "io.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 
 volatile u32 ticks = 0;
 extern u32 scancode_to_ascii[];
