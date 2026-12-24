@@ -26,6 +26,27 @@ u8 inb(u16 port) {
     return port_return_value;
 }
 
+void outw(u16 port, u16 value) {
+    __asm__ volatile (
+        "outw %0, %1"
+        :
+        : "a"(value), "Nd"(port)
+        :
+    );
+    return;
+}
+
+u16 inw(u16 port) {
+    u16 port_return_value;
+    __asm__ volatile(
+        "inw %1, %0"
+        : "=a"(port_return_value)
+        : "Nd"(port)
+        :
+    );
+    return port_return_value;
+}
+
 void pit_init(u32 frequency) {
     u32 value = PIT_FREQUENCY / frequency;
     outb(PIT_COMMAND_PORT, SQUARE_WAVE_MODE);
@@ -70,4 +91,9 @@ u8 *rand(u32 seed) {
     }
     memset(&ptr[sizeof(u32)], '\0', 1);
     return ptr;
+}
+
+void shutdown(void) {
+    outw(0xb004, 0x2000);
+    outw(0x604, 0x2000);
 }

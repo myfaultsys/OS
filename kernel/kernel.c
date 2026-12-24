@@ -30,18 +30,17 @@ void kernel(void) {
                               
 
     print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
-    sleep(2001);
-    print_centered(rand(100896), 4);
 
     memtest(cat, dog);
 
     while (1) {
+        spawn_char_vga(VGA_WIDTH-1, 0, 'X', 0x4f);
         halt();
         u8 key = read_ringbuffer_end(&ringbuffer);
         if (last_key != ringbuffer.end) {
             handle_character(key);
             last_key = ringbuffer.end;
         }
-        print_centered(ringbuffer.buffer, 22);
+        //print_centered(ringbuffer.buffer, 22);
     }
 }
