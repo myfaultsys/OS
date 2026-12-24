@@ -21,14 +21,14 @@ void mmove(const void *source, void *destination, u32 size) {
 }
 
 void memset(void *address, u8 byte, u32 count) {
-    for (u32 i = 0; i< count; i++) {
+    for (u32 i = 0; i < count; i++) {
         *(u8*)(address + i) = byte;
     }
     return;
 }
 
 void *heapmap_init(heapmap_t *heapmap) {
-    heapmap->start = heapmap->block_start = heapmap->end = KERNEL_END + 1;
+    heapmap->start = heapmap->block_start = heapmap->end = &KERNEL_END;
     return heapmap->start;
 }
 
@@ -39,12 +39,12 @@ void *allocate_bytes(heapmap_t *heapmap, u32 count) {
 }
 
 void *allocate_single_page(heapmap_t *heapmap) {
-    u32 aligned_bytes = PAGEBUFFERSIZE;
+    u32 aligned_bytes = ALIGNTOPAGE(1);
     return allocate_bytes(heapmap, aligned_bytes);
 }
 
 void *free_single_page(heapmap_t *heapmap) {
-    heapmap->end -= PAGEBUFFERSIZE;
+    heapmap->end -= PAGEBUFFERSIZE; 
     return heapmap->end - PAGEBUFFERSIZE;
 }
 
@@ -67,10 +67,19 @@ void *free_pages(u32 count) {
     return ptr;
 }
 
-void memtest(void) {
-    u8 test[] = "test string"; 
-    u8 *ptr = allocate_pages(3);
-    memcpy(test, ptr, sizeof(test));
-    print_centered(ptr, 9);
+
+
+void memtest(const u8 *text1, const u8 *text2) {
+    u8 text[] = "OVERWRITING";
+    u8 *ptr = allocate_pages(1);
+    u8 *ptr2 = allocate_pages(1);
+    mmove(text2, ptr2, strlen(text2));
+    mmove(text1, ptr, strlen(text1));
+    print_centered(ptr, 19);
+    print_centered(ptr2, 20);
+    free_pages(1);
+    u8 *newptr = allocate_pages(1);
+    mmove(text, newptr, strlen(text));
+    print_centered(newptr, 21);
     return;
 }

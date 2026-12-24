@@ -39,7 +39,7 @@ typedef short i16;
 typedef int i32;
 typedef long long i64;
 
-extern void *KERNEL_END;
+extern u8 KERNEL_END;
 
 typedef struct {
     u8 x_position;

@@ -44,3 +44,11 @@ void nprint(u8 *text, u32 x, u32 y, u32 count) {
     }
     return;
 }
+
+u32 strlen(const u8 *text) {
+    u32 length = 0;
+    while (*(text++) != '\0') {
+        length++;
+    }
+    return length;
+}

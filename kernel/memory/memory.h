@@ -8,6 +8,7 @@
 #define PAGEBUFFERSIZE    (u32)4096
 #define ALIGNTOPAGE(n) ((n + PAGEBUFFERSIZE - 1) & ~(PAGEBUFFERSIZE - 1))
 
+
 typedef struct page {
     i32 used;
     u8 flags;
@@ -19,19 +20,20 @@ typedef struct page {
 } page_t;
 
 typedef struct {
-    u32 *start;
-    u32 *block_start;
-    u32 *end;
+    u8 *start;
+    u8 *block_start;
+    u8 *end;
 } heapmap_t;
 
-void memcpy(const void *source, void *destination, u32 size);
+void memcpy(const void *restrict source, void *restrict destination, u32 size);
 void mmove(const void *source, void *destination, u32 size);
 void memset(void *address, u8 byte, u32 count);
 void *heapmap_init(heapmap_t *heapmap);
+void *allocate_bytes(heapmap_t *heapmap, u32 count);
 void *allocate_single_page(heapmap_t *heapmap);
 void *free_single_page(heapmap_t *heapmap);
 void *allocate_pages(u32 count);
 void *free_pages(u32 count);
-void memtest(void);
+void memtest(const u8 *text1, const u8 *text2);
 
 #endif

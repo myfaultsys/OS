@@ -12,6 +12,9 @@ heapmap_t heapmap;
 ringbuffer_t ringbuffer;
 static u32 last_key;
 
+const u8 cat[] = "I live at some position after the kernel!";
+const u8 dog[] = "And I am one 4kb page further away!";
+
 void kernel(void) {
     idt_init();
     pic_remap(PIC_MASTER_OFFSET, PIC_SLAVE_OFFSET);
@@ -30,7 +33,7 @@ void kernel(void) {
     sleep(2001);
     print_centered(rand(100896), 4);
 
-    memtest();
+    memtest(cat, dog);
 
     while (1) {
         halt();

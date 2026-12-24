@@ -7,7 +7,7 @@ OBJCOPY = objcopy
 #OBJCOPY = x86_64-elf-objcopy
 
 ASMFLAGS = -f bin
-CFLAGS = -Wall -Wextra -Werror -m32 -ffreestanding -fno-pie -fno-stack-protector -Ikernel -Ilib -Imath
+CFLAGS = -Wall -Wextra -Werror -m32 -ffreestanding -fno-pie -fno-stack-protector -Ikernel -Ilib -Imath -Ishell
 LDFLAGS = -m elf_i386 -T linker.ld
 
 all: OS.img
@@ -25,11 +25,23 @@ build/%.o: kernel/memory/%.c | builddir
 	$(CC) $(CFLAGS) -c $< -o $@
 build/%.o: lib/%.c | builddir
 	$(CC) $(CFLAGS) -c $< -o $@
+build/%.o: shell/%.c | builddir
+	$(CC) $(CFLAGS) -c $< -o $@
+
 build/kentry.o: kernel/kentry.asm | builddir
 	$(ASM) -f elf32 $< -o $@
 build/kernel.o: kernel/kernel.c | builddir
 	$(CC) $(CFLAGS) -c $< -o $@
-build/kernel.elf: build/kentry.o build/kernel.o build/vga.o build/io.o build/idt.o build/isr_wrapper.o build/string.o build/memory.o build/std.o | builddir
+build/kernel.elf: build/kentry.o \
+	build/kernel.o \
+	build/vga.o \
+	build/io.o \
+	build/idt.o \
+	build/isr_wrapper.o \
+	build/string.o \
+	build/memory.o \
+	build/std.o \
+	build/shell.o | builddir
 	$(LD) $(LDFLAGS) $^ -o $@
 build/kernel.bin: build/kernel.elf | builddir
 	$(OBJCOPY) -O binary $< $@
