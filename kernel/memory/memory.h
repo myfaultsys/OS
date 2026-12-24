@@ -1,12 +1,13 @@
-#ifndef H_MALLOC
-#define H_MALLOC
+#ifndef H_MEMORY
+#define H_MEMORY
 
 #include "types.h"
 #include "std.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 
 #define PAGEBUFFERSIZE    (u32)4096
-#define ALIGN(n) ((n + PAGEBUFFERSIZE - 1) & ~(PAGEBUFFERSIZE - 1))
+#define ALIGNTOPAGE(n) ((n + PAGEBUFFERSIZE - 1) & ~(PAGEBUFFERSIZE - 1))
+
 
 typedef struct page {
     i32 used;
@@ -19,17 +20,20 @@ typedef struct page {
 } page_t;
 
 typedef struct {
-    page_t *start;
-    page_t *block_start;
-    page_t *end;
+    u8 *start;
+    u8 *block_start;
+    u8 *end;
 } heapmap_t;
 
-void memcpy(const void *source, void *destination, u32 size);
+void memcpy(const void *restrict source, void *restrict destination, u32 size);
+void mmove(const void *source, void *destination, u32 size);
 void memset(void *address, u8 byte, u32 count);
 void *heapmap_init(heapmap_t *heapmap);
+void *allocate_bytes(heapmap_t *heapmap, u32 count);
 void *allocate_single_page(heapmap_t *heapmap);
 void *free_single_page(heapmap_t *heapmap);
 void *allocate_pages(u32 count);
 void *free_pages(u32 count);
+void memtest(const u8 *text1, const u8 *text2);
 
 #endif

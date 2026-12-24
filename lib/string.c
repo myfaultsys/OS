@@ -21,16 +21,16 @@ void print_centered(const u8 *text, u8 height) {
     while (*(ptr++) != '\0' && length <= VGA_WIDTH*VGA_HEIGHT) {
         length++;
     }
-    u8 x_offset;
+
+    u8 x_offset = (VGA_WIDTH - length) / 2;
     if (length >= VGA_WIDTH) {
         length = 0;
-        height = (height + 1) % VGA_HEIGHT;
-        x_offset = (VGA_WIDTH - length) / 2;
-        print(text, x_offset, height);
-    } else {
-        x_offset = (VGA_WIDTH - length) / 2;
-        print(text, x_offset, height);
+        x_offset += 80;
+        print(text, x_offset, height++);
+        return;
     }
+    print(text, x_offset, height);
+
     return;
 }
 
@@ -43,4 +43,12 @@ void nprint(u8 *text, u32 x, u32 y, u32 count) {
         spawn_char_vga(x+offset++, y, text[i], 0x0f);
     }
     return;
+}
+
+u32 strlen(const u8 *text) {
+    u32 length = 0;
+    while (*(text++) != '\0') {
+        length++;
+    }
+    return length;
 }

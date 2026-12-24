@@ -2,7 +2,7 @@
 #include "idt.h"
 #include "drivers/io.h"
 #include "drivers/vga.h"
-#include "memory/malloc.h"
+#include "memory/memory.h"
 #include "string.h"
 #include "std.h"
 

@@ -10,10 +10,14 @@
 
 void outb(u16 port, u8 value);
 u8 inb(u16 port);
+void outw(u16 port, u16 value);
+u16 inw(u16 port);
 void pit_init(u32 frequency);
 void sleep(u32 count);
 void reboot(void);
 void halt(void);
 u32 *get_cpu_id(void);
+u8 *rand(u32 seed);
+void shutdown(void);
 
 #endif

@@ -2,6 +2,7 @@
 #define H_STD
 
 #include "drivers/vga.h"
+#include "types.h"
 
 #define RINGBUFFERSIZE (VGA_WIDTH*2)
 

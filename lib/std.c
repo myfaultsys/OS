@@ -33,12 +33,22 @@ void ringbuffer_push(ringbuffer_t *ringbuffer, u8 character) {
 }
 
 u8 read_ringbuffer_end(ringbuffer_t *ringbuffer) {
+    stop_interrupts();
     u8 character = ringbuffer->buffer[ringbuffer->end - 1];
+    start_interrupts();
     return character;
 }
 
 void handle_character(u8 key) {
-    if (key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT || key == KEY_ESCAPE || key == KEY_LCTL || key == KEY_BACK || key == KEY_ENTER || key == KEY_TAB) {
+    if (key == KEY_UP ||
+        key == KEY_DOWN || 
+        key == KEY_LEFT || 
+        key == KEY_RIGHT || 
+        key == KEY_ESCAPE || 
+        key == KEY_LCTL || 
+        key == KEY_BACK || 
+        key == KEY_ENTER || 
+        key == KEY_TAB) {
         switch(key) {
             case KEY_ESCAPE: {
                 reboot();
@@ -78,6 +88,7 @@ void handle_character(u8 key) {
                 break;
             }
             case KEY_ENTER: {
+                if (cursor.x_position == VGA_WIDTH-1 && cursor.y_position == 0) { shutdown(); }
                 if (cursor.y_position == VGA_HEIGHT - 1) {cursor.x_position = 0; cursor.y_position = 0;}
                 else {cursor.x_position = 0; cursor.y_position++;}
                 cursor_set_position(cursor.x_position, cursor.y_position);
@@ -102,3 +113,4 @@ void handle_character(u8 key) {
     }
     return;
 }
+
