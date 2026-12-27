@@ -21,6 +21,8 @@ void kernel(void) {
     pit_init(100);
     heapmap_init(&heapmap);
     ringbuffer_init(&ringbuffer);
+    init_virtual_memory();
+    //*(volatile u8*)0x00c00000 = 1;
     start_interrupts();
 
     last_key = ringbuffer.end;
@@ -28,10 +30,8 @@ void kernel(void) {
     cursor.y_position = 3;
     cursor_set_position(cursor.x_position, cursor.y_position);
                               
-
-    print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
-
     memtest(cat, dog);
+    print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
 
     while (1) {
         spawn_char_vga(VGA_WIDTH-1, 0, 'X', 0x4f);

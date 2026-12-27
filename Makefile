@@ -1,10 +1,10 @@
 ASM = nasm
-CC = gcc
-#CC = x86_64-elf-gcc
-LD = ld
-#LD = x86_64-elf-ld
-OBJCOPY = objcopy
-#OBJCOPY = x86_64-elf-objcopy
+#CC = gcc
+CC = x86_64-elf-gcc
+#LD = ld
+LD = x86_64-elf-ld
+#OBJCOPY = objcopy
+OBJCOPY = x86_64-elf-objcopy
 
 ASMFLAGS = -f bin
 CFLAGS = -Wall -Wextra -Werror -m32 -ffreestanding -fno-pie -fno-stack-protector -Ikernel -Ilib -Imath -Ishell
