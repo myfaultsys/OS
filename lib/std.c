@@ -114,3 +114,7 @@ void handle_character(u8 key) {
     return;
 }
 
+
+i32 min(i32 a, i32 b) {
+    return (a-b < 0) ? a : b;
+}

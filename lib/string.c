@@ -1,6 +1,7 @@
 #include "types.h"
 #include "drivers/vga.h"
 #include "string.h"
+#include "std.h"
 
 extern cursor_t cursor;
 

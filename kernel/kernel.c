@@ -25,12 +25,12 @@ void kernel(void) {
     //*(volatile u8*)0x00c00000 = 1;
     start_interrupts();
 
-    last_key = ringbuffer.end;
     cursor.x_position = 0;
     cursor.y_position = 3;
     cursor_set_position(cursor.x_position, cursor.y_position);
                               
     memtest(cat, dog);
+
     print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
 
     while (1) {
@@ -41,6 +41,5 @@ void kernel(void) {
             handle_character(key);
             last_key = ringbuffer.end;
         }
-        //print_centered(ringbuffer.buffer, 22);
     }
 }

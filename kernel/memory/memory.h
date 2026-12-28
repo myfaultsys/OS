@@ -10,16 +10,6 @@
 
 #define PAGE_SIZE 4096u
 
-typedef struct page {
-    i32 used;
-    u8 flags;
-    u32 index;
-    u32 blocks;
-    struct page *next;
-    struct page *previous;
-    u8 buffer[PAGEBUFFERSIZE];
-} page_t;
-
 typedef struct {
     void *start;
     void *block_start;

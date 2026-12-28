@@ -68,17 +68,15 @@ void *free_pages(u32 count) {
 }
 
 void init_virtual_memory(void) {
+    u32 cr0;
     u32 *page_directory = allocate_pages(1);
     u32 *page_table = allocate_pages(1);
     memset(page_directory, 0, PAGE_SIZE);
     for (u32 i = 0; i < PAGE_SIZE / 4; i++) {
-        page_table[i] = (i * PAGE_SIZE) | 3;
+        page_table[i] = (i * PAGE_SIZE) | 0b011;
     }
-    page_directory[0] = (u32)page_table | 3;
-    __asm__ volatile (
-                      "mov %0, %%cr3" :: "r"(page_directory)
-                      );
-    u32 cr0;
+    page_directory[0] = (u32)page_table | 0b011;
+    __asm__ volatile ("mov %0, %%cr3" :: "r"(page_directory));
     __asm__ volatile ("mov %%cr0, %0" : "=r"(cr0));
     cr0 |= 0x80000000;
     __asm__ volatile ("mov %0, %%cr0" :: "r"(cr0));

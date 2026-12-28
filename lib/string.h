@@ -15,5 +15,6 @@ void print(const u8 *text, u8 x, u8 y);
 void print_centered(const u8 *text, u8 height);
 void nprint(u8 *text, u32 x, u32 y, u32 count);
 u32 strlen(const u8 *text);
+i32 min(i32 a, i32 b);
 
 #endif
