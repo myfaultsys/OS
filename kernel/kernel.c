@@ -31,7 +31,7 @@ void kernel(void) {
                               
     memtest(cat, dog);
 
-    print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
+    print((u8*)get_cpu_id(), 0, VGA_HEIGHT - 1);
 
     while (1) {
         spawn_char_vga(VGA_WIDTH-1, 0, 'X', 0x4f);

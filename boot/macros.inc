@@ -17,7 +17,7 @@
 %define STAGE2_TARGET_SECTOR            0x02	;	cl
 %define STAGE2_ADDRESS                  0x8000	;	bx
 
-%define KERNEL_SECTOR_COUNT             60
+%define KERNEL_SECTOR_COUNT             40
 %define KERNEL_CYLINDER                 0x00
 %define KERNEL_HEAD                     0x00
 %define KERNEL_TARGET_SECTOR            0x04

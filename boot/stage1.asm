@@ -40,6 +40,7 @@ load_second_stage:
 	mov cl, STAGE2_TARGET_SECTOR
 	mov dh, STAGE2_HEAD
 	mov bx, STAGE2_ADDRESS
+	mov dl, [BOOT_DRIVE]
 	int BIOS_INTERRUPT_DISK_ACCESS
 	jc load_second_stage
 
