@@ -78,7 +78,7 @@ void init_virtual_memory(void) {
     page_directory[0] = (u32)page_table | 0b011;
     __asm__ volatile ("mov %0, %%cr3" :: "r"(page_directory));
     __asm__ volatile ("mov %%cr0, %0" : "=r"(cr0));
-    cr0 |= 0x80000000;
+    cr0 |= (1 << 31);
     __asm__ volatile ("mov %0, %%cr0" :: "r"(cr0));
     return;
 }
@@ -94,6 +94,6 @@ void memtest(const u8 *text1, const u8 *text2) {
     free_pages(1);
     u8 *newptr = allocate_pages(1);
     mmove(text, newptr, strlen(text));
-    print_centered(newptr, 21);
+    //print_centered(newptr, 21);
     return;
 }

@@ -1,18 +1,28 @@
 ![Kernel Demo](assets/showcase.gif)
 
-# Simple Kernel
+# Operating System
 
-This is a 32-bit monolithic x86 operating system kernel built from scratch in C and Assembly 
+This is a 32-bit monolithic x86 operating system kernel built from scratch in C and Assembly including the bootloader.
 
 ## Features
-### Booting & System Architecture
-*   Custom Multistage Bootloader:  Stage 1 and stage 2 bootloader written in x86 Assembly to transition the CPU into 32-bit protected mode and load the kernel binary into RAM.
-*   Interrupthandler:   Custom interrupt descriptor table and assembly interrupt service routine wrappers for handling CPU exceptions and hardware interrupts.
+### System Architecture
+*   Custom Multistage Bootloader
+    - switching CPU into 32-bit protected mode with loading the kernel into ram and passing control to it
+*   Interrupt Handler
+    - custom interrupt descriptor table and assembly interrupt service routine wrappers for handling CPU exceptions and hardware interrupts
+*   Hardware Timer
+    - programmable interval timer based sleeping
+*   Memory Management
+    - physical frame allocator and virtual memory
+*   Supports Only One Core
 
-### Drivers & Hardware
-*   VGA Driver: Direct video memory access supporting color formatting, bounds-checked text output and cursor movement.
-*   PS/2 Keyboard Driver:   Asynchronous keyboard handler for processing scan codes and key events.
-*   Low-level Port I/O:     Hardware communication abstraction.
+### Drivers
+*   VGA Driver
+    - direct video memory access supporting color formatting, bounds-checked text output and cursor movement
+*   PS/2 Keyboard Driver
+    - asynchronous keyboard handler processing scan codes and key events
+*   Low-level Port I/O 
+    - hardware communication abstraction
 
 ## Build & Run
 
@@ -33,13 +43,18 @@ This is a 32-bit monolithic x86 operating system kernel built from scratch in C 
 5.  `make clean && make && make run`
 
 ## Controls
-*   arrow keys: move cursor
-*   ctl:        clear screen
-*   f1:          reboot
-*   tab: tab
-*   enter: enter
+*   Arrow-Keys
+    - move cursor
+*   Control-Key
+    - clear screen
+*   F1-Key
+    - reboot
+*   Tab-Key
+    - tab
+*   Enter-Key 
+    - enter
 
 ## Future Plans
-*   Virtual Memory & Paging
-*   A Shell
+*   Persistent Storage
 *   Multitasking 
+*   Shell

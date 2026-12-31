@@ -5,10 +5,9 @@
 
 entry_stage_two:
     cli
+    mov [BOOT_DRIVE2], dl
     xor ax, ax
     mov ds, ax
-
-    mov [BOOT_DRIVE], dl
 
     call A20_enable
 
@@ -46,7 +45,6 @@ protected_mode:
     mov gs, ax
     mov ss, ax
     mov esp, KERNEL_STACK
-
     cld
     call clear_screen
 
@@ -95,7 +93,13 @@ load_kernel:
     mov ch, KERNEL_CYLINDER
     mov dh, KERNEL_HEAD
     mov cl, KERNEL_TARGET_SECTOR
-    ;mov dl, [BOOT_DRIVE]
+    ;; printing dl to screen
+    ;mov ah, BIOS_TELETYPE_OUTPUT_FUNCTION
+    ;mov dl, [BOOT_DRIVE2]
+    ;mov al, dl
+    ;add al, 48
+    ;int BIOS_INTERRUPT_VIDEO_SERVICE
+    ;call halt
     int BIOS_INTERRUPT_DISK_ACCESS
     jc load_kernel
     ret
@@ -203,7 +207,7 @@ waiting:
     jnz .loop_1
     ret
 
-BOOT_DRIVE: db 0
+BOOT_DRIVE2: db 0
 
 MSG16_A20: db "ENABLED A20 LINE!", NEWLINE, 0
 MSG16_KERNEL_LOADED: db "KERNEL LOADED INTO RAM!", NEWLINE, 0

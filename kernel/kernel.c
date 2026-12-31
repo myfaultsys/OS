@@ -12,8 +12,8 @@ heapmap_t heapmap;
 ringbuffer_t ringbuffer;
 static u32 last_key;
 
-const u8 cat[] = "I live at some position after the kernel!";
-const u8 dog[] = "And I am one 4kb page further away!";
+const u8 cat[] = "I live at some position after the kernel!"; 
+const u8 dog[] = "I live somewhere else!";
 
 void kernel(void) {
     idt_init();
@@ -29,9 +29,9 @@ void kernel(void) {
     cursor.y_position = 3;
     cursor_set_position(cursor.x_position, cursor.y_position);
                               
-    memtest(cat, dog);
+    //memtest(cat, dog);
 
-    print_centered((u8*)get_cpu_id(), VGA_HEIGHT/2);
+    print((u8*)get_cpu_id(), 0, VGA_HEIGHT-1);
 
     while (1) {
         spawn_char_vga(VGA_WIDTH-1, 0, 'X', 0x4f);

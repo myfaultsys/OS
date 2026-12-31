@@ -32,8 +32,9 @@ disk_reset:
 	mov si, MSG_STAGE2_LOAD
 	call print_16
 	call waiting
-
+	
 load_second_stage:
+	mov dl, [BOOT_DRIVE]
 	mov ah, BIOS_DISK_READ_SERVICE
 	mov al, STAGE2_SECTOR_COUNT
 	mov ch, STAGE2_CYLINDER
@@ -53,6 +54,12 @@ load_second_stage:
 
 second_stage_begin:
 	mov dl, [BOOT_DRIVE]
+	;mov al, dl
+	;mov ah, BIOS_TELETYPE_OUTPUT_FUNCTION
+	;add al, 48
+	;add dl, 48
+	;int BIOS_INTERRUPT_VIDEO_SERVICE
+	;call halt
 	jmp STAGE2_ADDRESS
 
 print_16:
