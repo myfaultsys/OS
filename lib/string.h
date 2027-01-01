@@ -12,6 +12,7 @@ typedef struct {
 }__attribute__((packed)) u32_split_t;
 
 void print(const u8 *text, u8 x, u8 y);
+void print_color(const u8 *text, u8 x, u8 y, u8 color);
 void print_centered(const u8 *text, u8 height);
 void nprint(u8 *text, u32 x, u32 y, u32 count);
 u32 strlen(const u8 *text);

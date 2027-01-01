@@ -5,6 +5,7 @@
 #include "memory/memory.h"
 #include "string.h"
 #include "std.h"
+#include "cpu/exceptions.h"
 
 extern void isr_wrapper(void);
 extern void *isr_stub_table[256];
@@ -38,8 +39,11 @@ void idt_init(void) {
     return;
 }
 
+const u8 fault_text[] = "Fault";
 void interrupt_handler(interrupt_t interrupt_vector, u32 error_code) {
-    (void)error_code;
+    if (interrupt_vector < IRQ0) { 
+        exception_handler((u32)interrupt_vector, error_code);
+    }
     switch (interrupt_vector) {
         case IRQ0: {
             ticks++;

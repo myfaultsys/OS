@@ -17,5 +17,11 @@ void ringbuffer_push(ringbuffer_t *ringbuffer, u8 character);
 u8 read_ringbuffer_end(ringbuffer_t *ringbuffer);
 void handle_character(u8 key);
 i32 min(i32 a, i32 b);
+u8 reboot_button(cursor_t cursor);
+u8 button(cursor_t cursor, u32 x_position, u32 y_position, const u8* text, u8 color);
 
+/*
+u32 bintodec(u8 *bin);
+char *dectohex(int n)
+*/
 #endif 

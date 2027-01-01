@@ -11,6 +11,8 @@
 
 #define GATE_FLAGS ((PRESENT_BIT << 7) | (PRIVILEGE_LEVEL << 5) | (ZERO_BIT << 4) | GATE_TYPE)
 
+#include "types.h"
+
 typedef struct {
     u16 offset_low;
     u16 segment_selector;
@@ -55,7 +57,7 @@ static const u8 scancode_to_ascii[128] = {
     0,  '#',  'y',  'x',  'c',  'v',  'b',  'n',  'm',  ',',  '.',  '-',    0,
   '*',    0,  ' ',    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,  '-',    0,    0,    0,  '+',    0,    0,    0,
-    0,  '<',    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,  '(',    ')',    ':',    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0
 };

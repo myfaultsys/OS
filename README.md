@@ -1,8 +1,8 @@
-![Kernel Demo](assets/showcase.gif)
+![Kernel Demo 2](assets/os_showcase_2.GIF)
 
-# Custom Operating System
+# Custom Ring 0 Operating System
 
-This is a 32-bit monolithic x86 operating system kernel built from scratch in C with a custom multi stage bootloader written in Assembly
+This is a 32-bit monolithic x86 operating system kernel built from scratch in C with a custom multi-stage bootloader written in Assembly running purely in kernel mode.
 
 ## Pressing The Computer's Power Button
 Basically, when pressing the power button you close a circuit and a whole bunch of other circuits detect it and cause a cascade of consequences. For example - powering on the CPU in a primitive state, such that its program counter points to the reset vector which causes internal circuitry to wire up the flash chip containing the firmware then load it into ram and execute it. 
@@ -21,7 +21,7 @@ Because all x86 CPUs start in 16 bit mode a custom bootloader must first manage 
 ## Kernel
 The kernel is the piece of software running with the highest privilege and the job to manage the machines hardware and the interaction between all its components. 
 
-This includes responding to interrupts like keyboard presses, managing memory, scheduling processes, handling inter-process-communication, reading and writing to disks and much more.
+This includes responding to interrupts like keyboard-presses, managing memory, scheduling processes, handling inter-process-communication, reading and writing to disks and much more.
 
 This kernel in particular starts off where the bootloader left of in its second stage. It initializes interrupts in this protected mode such that custom made libraries and drivers allow for sensible responses to user-input. Also the initialization of a hardware timer and virtual memory via paging is performed. The difference is imortant since hardware timers allow for efficiently managing workloads in threads per CPU core but paging allows for fine control of memory in the form of 4kb pages via flags and data structures like a page table and directory. This is the basis for multitasking.
 

@@ -16,6 +16,17 @@ void print(const u8 *text, u8 x, u8 y) {
     return;
 }
 
+void print_color(const u8 *text, u8 x, u8 y, u8 color) {
+    u32 offset = 0;
+    while (1) {
+        if (*text == '\0') break;
+        if (cursor.x_position == VGA_WIDTH - 1 && cursor.y_position == VGA_HEIGHT - 1) { cursor.x_position = cursor.y_position = 0;} 
+        if (cursor.x_position == VGA_WIDTH - 1) { cursor.x_position = 0, cursor.y_position++;}
+        spawn_char_vga(x+offset++, y, *text++, color);
+    }
+    return;
+}
+
 void print_centered(const u8 *text, u8 height) {
     u16 length = 0;
     const u8 *ptr = text;

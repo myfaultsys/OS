@@ -41,7 +41,7 @@ build/kernel.elf: build/kentry.o \
 	build/string.o \
 	build/memory.o \
 	build/std.o \
-	build/shell.o | builddir
+	build/exceptions.o | builddir
 	$(LD) $(LDFLAGS) $^ -o $@
 build/kernel.bin: build/kernel.elf | builddir
 	$(OBJCOPY) -O binary $< $@

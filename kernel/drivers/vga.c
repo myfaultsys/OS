@@ -34,10 +34,10 @@ void cursor_set_position(u8 x, u8  y) {
     return;
 }
 
-void clear_screen(void) {
+void clear_screen(u8 color) {
     for (u32 i = 0; i < VGA_WIDTH; i++) {
         for (u32 j = 0; j < VGA_HEIGHT; j++) {
-            spawn_char_vga(i % VGA_WIDTH, j % VGA_HEIGHT, ' ', 0x0f);
+            spawn_char_vga(i % VGA_WIDTH, j % VGA_HEIGHT, ' ', color);
         }
     }
     return;
